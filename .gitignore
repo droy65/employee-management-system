@@ -1,0 +1,27 @@
+
+target/
+*.jar
+*.class
+
+# Local databases
+data/*.db
+data/*.mv.db
+data/*.trace.db
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

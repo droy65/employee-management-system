@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PeopleDesk — Workforce &amp; HR Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <strong>PeopleDesk</strong>
+          <small>WORKFORCE SUITE</small>
+        </div>
+      </div>
+
+      <nav id="main-nav" class="nav-list hidden">
+        <button class="nav active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav" data-page="employees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Employees</span>
+        </button>
+        <button class="nav" data-page="attendance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Attendance</span>
+        </button>
+        <button class="nav" data-page="leaves">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Leave Management</span>
+        </button>
+        <button class="nav" data-page="announcements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Announcements</span>
+        </button>
+        <button class="nav" data-page="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+          <span>My Profile</span>
+        </button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="avatar" id="avatar">G</div>
+        <div class="user-meta">
+          <strong id="user-name">Guest</strong>
+          <small id="user-role">Sign in required</small>
+        </div>
+        <button id="logout" class="icon-ghost hidden" title="Sign out" aria-label="Sign out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-ghost mobile-only" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <span class="eyebrow">PEOPLE OPERATIONS</span>
+            <h1 id="page-title">Welcome to PeopleDesk</h1>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="date-chip">
+            <span class="live-dot"></span>
+            <span id="today"></span>
+          </div>
+          <span id="role-badge" class="role-badge hidden">EMPLOYEE</span>
+          <button class="btn primary sm hidden" id="header-add">+ Add Employee</button>
+        </div>
+      </header>
+
+      <!-- AUTH VIEW -->
+      <section id="auth-view" class="auth-layout">
+        <div class="auth-copy">
+          <span class="eyebrow">MODERN WORKFORCE PLATFORM</span>
+          <h2>Run your team with <em>clarity &amp; speed.</em></h2>
+          <p>Centralize employee directories, daily attendance check-ins, leave approvals, and company announcements in a unified Spring Boot + MySQL portal.</p>
+
+          <div class="auth-highlights">
+            <div class="highlight-item">
+              <span class="hi-dot"></span>
+              <div>
+                <strong>Role-Based Access Control</strong>
+                <small>Dedicated HR Administrator &amp; Employee self-service views</small>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="hi-dot"></span>
+              <div>
+                <strong>Real-Time Attendance &amp; Leave Balances</strong>
+                <small>Check-in/out logs, work modes, and automated leave balance tracking</small>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="hi-dot"></span>
+              <div>
+                <strong>JDBC Analytics &amp; CSV Reporting</strong>
+                <small>Department headcount metrics, 7-day trends, and instant exports</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div id="bootstrap-banner" class="info-banner hidden">
+            <strong>First-time setup detected:</strong> Create your HR Administrator account to unlock the workspace.
+          </div>
+          <div class="tabs">
+            <button class="tab selected" data-auth="login">Sign In</button>
+            <button class="tab" data-auth="register">Register</button>
+            <button class="tab" data-auth="admin">Admin Setup</button>
+          </div>
+          <form id="auth-form">
+            <h3 id="auth-title">Welcome back</h3>
+            <p id="auth-desc" class="muted">Enter your work credentials to continue.</p>
+
+            <div id="admin-name-field" class="hidden">
+              <label>Administrator Name
+                <input name="adminName" placeholder="e.g. Priya Nair">
+              </label>
+            </div>
+
+            <div id="register-fields" class="hidden form-two-col">
+              <label class="span-2">Full Name
+                <input name="name" placeholder="e.g. Aanya Sharma">
+              </label>
+              <label>Department
+                <input name="department" placeholder="Engineering">
+              </label>
+              <label>Designation
+                <input name="designation" placeholder="Software Engineer">
+              </label>
+              <label>Phone
+                <input name="phone" placeholder="9876543210">
+              </label>
+              <label>Location
+                <input name="location" placeholder="Bengaluru">
+              </label>
+            </div>
+
+            <label>Work Email
+              <input name="email" type="email" required placeholder="you@company.com">
+            </label>
+            <label>Password
+              <div class="password-wrap">
+                <input name="password" id="auth-password" type="password" minlength="8" required placeholder="At least 8 characters">
+                <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">Show</button>
+              </div>
+            </label>
+
+            <button class="btn primary full" type="submit" id="auth-submit">Sign In</button>
+            <div id="auth-message" class="form-feedback"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- APP VIEW -->
+      <section id="app-view" class="hidden">
+        <!-- DASHBOARD -->
+        <div id="dashboard-page" class="page">
+          <div class="hero-card">
+            <div>
+              <span class="eyebrow">WORKFORCE OVERVIEW</span>
+              <h2 id="welcome-heading">Your workforce, at a glance.</h2>
+              <p class="muted">Track attendance pulse, pending leave approvals, and department distribution in real time.</p>
+            </div>
+            <div class="hero-actions">
+              <div id="quick-checkin-box" class="checkin-pill-group">
+                <select id="quick-work-mode" aria-label="Work mode">
+                  <option value="ONSITE">Onsite</option>
+                  <option value="REMOTE">Remote</option>
+                  <option value="HYBRID">Hybrid</option>
+                </select>
+                <button class="btn primary" id="quick-checkin-btn">Check In</button>
+                <button class="btn secondary hidden" id="quick-checkout-btn">Check Out</button>
+              </div>
+              <button class="btn outline admin-only hidden" id="seed-demo-btn">Load Sample Data</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Total Workforce</span><span class="stat-icon indigo">●</span></div>
+              <strong id="stat-employees">0</strong>
+              <small id="stat-active-sub">0 active employees</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Present Today</span><span class="stat-icon emerald">●</span></div>
+              <strong id="stat-present">0</strong>
+              <small id="stat-rate-sub">0% attendance rate</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Remote Today</span><span class="stat-icon sky">●</span></div>
+              <strong id="stat-remote">0</strong>
+              <small>Working remotely or hybrid</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Pending Leaves</span><span class="stat-icon amber">●</span></div>
+              <strong id="stat-pending">0</strong>
+              <small id="stat-onleave-sub">0 currently on leave</small>
+            </article>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Department Breakdown</h3>
+                  <p class="muted">Headcount distribution via JDBC analytics</p>
+                </div>
+              </div>
+              <div id="dept-chart" class="chart-body"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>7-Day Attendance Pulse</h3>
+                  <p class="muted">Daily present, remote &amp; absent counts</p>
+                </div>
+                <div class="legend">
+                  <span><i class="dot present"></i>Present</span>
+                  <span><i class="dot remote"></i>Remote</span>
+                  <span><i class="dot absent"></i>Absent</span>
+                </div>
+              </div>
+              <div id="trend-chart" class="chart-body"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Recent Team Members</h3>
+                  <p class="muted">Click any employee to inspect full profile</p>
+                </div>
+                <button class="text-btn" data-goto="employees">View Directory →</button>
+              </div>
+              <div id="recent-employees" class="table-wrap"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Notices &amp; Holidays</h3>
+                  <p class="muted">Latest updates from People Operations</p>
+                </div>
+                <button class="text-btn" data-goto="announcements">All Notices →</button>
+              </div>
+              <div id="dashboard-announcements" class="notice-stack"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMPLOYEES -->
+        <div id="employees-page" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Employee Directory</h2>
+              <p class="muted">Search, filter, inspect, and manage people across departments.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn secondary" id="export-csv-btn">Export CSV</button>
+              <button class="btn primary admin-only hidden" id="add-employee">+ Add Employee</button>
+            </div>
+          </div>
+
+          <div class="panel filter-panel">
+            <div class="filter-bar">
+              <input id="employee-search" type="search" placeholder="Search name, email, code, role, location…">
+              <select id="filter-department">
+                <option value="">All Departments</option>
+              </select>
+              <select id="filter-status">
+                <option value="">All Statuses</option>
+                <option value="ACTIVE">Active</option>
+                <option value="ON_LEAVE">On Leave</option>
+                <option value="INACTIVE">Inactive</option>
+              </select>
+              <select id="filter-type">
+                <option value="">All Types</option>
+                <option value="FULL_TIME">Full-time</option>
+                <option value="PART_TIME">Part-time</option>
+                <option value="INTERN">Intern</option>
+                <option value="CONTRACT">Contract</option>
+              </select>
+              <select id="filter-sort">
+                <option value="id:desc">Newest First</option>
+                <option value="name:asc">Name (A–Z)</option>
+                <option value="department:asc">Department</option>
+                <option value="joiningDate:desc">Recent Joiners</option>
+              </select>
+              <button class="btn ghost sm" id="clear-filters-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div id="employee-table" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- ATTENDANCE -->
+        <div id="attendance-page" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Attendance Tracking</h2>
+              <p class="muted">Daily check-ins, work modes, and historical attendance logs.</p>
+            </div>
+          </div>
+
+          <div class="panel" id="self-attendance-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Today's Self Check-In / Check-Out</h3>
+                <p class="muted" id="today-att-status">Record your arrival and departure for today.</p>
+              </div>
+              <div class="checkin-pill-group">
+                <select id="att-work-mode">
+                  <option value="ONSITE">Onsite</option>
+                  <option value="REMOTE">Remote</option>
+                  <option value="HYBRID">Hybrid</option>
+                </select>
+                <input id="att-checkin-note" placeholder="Optional note (e.g. client meeting)">
+                <button class="btn primary" id="att-checkin-btn">Check In Now</button>
+                <button class="btn secondary hidden" id="att-checkout-btn">Check Out</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel admin-only hidden">
+            <div class="panel-head">
+              <div>
+                <h3>Mark Employee Attendance (Admin)</h3>
+                <p class="muted">One entry per employee per date.</p>
+              </div>
+            </div>
+            <form id="attendance-form" class="inline-form">
+              <label>Employee
+                <select name="employeeId" id="attendance-employee" required></select>
+              </label>
+              <label>Date
+                <input type="date" name="date" id="attendance-date" required>
+              </label>
+              <label>Status
+                <select name="status">
+                  <option value="PRESENT">PRESENT</option>
+                  <option value="REMOTE">REMOTE</option>
+                  <option value="LATE">LATE</option>
+                  <option value="HALF_DAY">HALF_DAY</option>
+                  <option value="ABSENT">ABSENT</option>
+                </select>
+              </label>
+              <label>Work Mode
+                <select name="workMode">
+                  <option value="ONSITE">ONSITE</option>
+                  <option value="REMOTE">REMOTE</option>
+                  <option value="HYBRID">HYBRID</option>
+                </select>
+              </label>
+              <label>Check-In
+                <input type="time" name="checkInTime">
+              </label>
+              <label>Check-Out
+                <input type="time" name="checkOutTime">
+              </label>
+              <label class="wide">Notes
+                <input name="notes" placeholder="Optional remarks">
+              </label>
+              <button class="btn primary">Save Record</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Attendance Logs</h3>
+                <p class="muted">Filter by date or status</p>
+              </div>
+              <div class="mini-filters">
+                <input type="date" id="att-filter-date">
+                <select id="att-filter-status">
+                  <option value="">All Statuses</option>
+                  <option value="PRESENT">Present</option>
+                  <option value="REMOTE">Remote</option>
+                  <option value="LATE">Late</option>
+                  <option value="HALF_DAY">Half Day</option>
+                  <option value="ABSENT">Absent</option>
+                </select>
+                <button class="btn ghost sm" id="att-filter-reset">Clear</button>
+              </div>
+            </div>
+            <div id="attendance-table" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- LEAVES -->
+        <div id="leaves-page" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Leave Management</h2>
+              <p class="muted">Monitor leave balances, apply for time off, and review requests.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid three-col" id="leave-balances-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Annual Leave Balance</span><span class="stat-icon indigo">●</span></div>
+              <strong id="bal-annual">18</strong>
+              <small>days available</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Sick Leave Balance</span><span class="stat-icon emerald">●</span></div>
+              <strong id="bal-sick">10</strong>
+              <small>days available</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Casual Leave Balance</span><span class="stat-icon sky">●</span></div>
+              <strong id="bal-casual">8</strong>
+              <small>days available</small>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Apply for Leave</h3>
+                <p class="muted">Submit a time-off request for review.</p>
+              </div>
+              <span id="leave-days-preview" class="role-badge">Select dates</span>
+            </div>
+            <form id="leave-form" class="inline-form">
+              <label id="leave-emp-wrap">Employee
+                <select name="employeeId" id="leave-employee"></select>
+              </label>
+              <label>Leave Type
+                <select name="leaveType">
+                  <option value="ANNUAL">Annual Leave</option>
+                  <option value="SICK">Sick Leave</option>
+                  <option value="CASUAL">Casual Leave</option>
+                  <option value="UNPAID">Unpaid Leave</option>
+                </select>
+              </label>
+              <label>From Date
+                <input type="date" name="startDate" id="leave-start" required>
+              </label>
+              <label>To Date
+                <input type="date" name="endDate" id="leave-end" required>
+              </label>
+              <label class="wide">Reason
+                <input name="reason" required minlength="3" placeholder="Briefly describe the reason for leave">
+              </label>
+              <button class="btn primary">Submit Request</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Leave Requests</h3>
+                <p class="muted">Approval queue and historical records</p>
+              </div>
+              <div class="mini-filters">
+                <select id="leave-filter-status">
+                  <option value="">All Statuses</option>
+                  <option value="PENDING">Pending</option>
+                  <option value="APPROVED">Approved</option>
+                  <option value="REJECTED">Rejected</option>
+                  <option value="CANCELLED">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div id="leave-table" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- ANNOUNCEMENTS -->
+        <div id="announcements-page" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>Announcements &amp; Holidays</h2>
+              <p class="muted">Organization updates, HR policies, and upcoming holidays.</p>
+            </div>
+            <button class="btn primary admin-only hidden" id="add-announcement-btn">+ Post Notice</button>
+          </div>
+          <div id="announcements-grid" class="announcements-grid"></div>
+        </div>
+
+        <!-- PROFILE & SECURITY -->
+        <div id="profile-page" class="page hidden">
+          <div class="page-head">
+            <div>
+              <h2>My Profile &amp; Security</h2>
+              <p class="muted">Manage your personal contact information and account password.</p>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Employee Profile</h3>
+                  <p class="muted" id="profile-code-subtitle">Workforce record details</p>
+                </div>
+              </div>
+              <form id="profile-form" class="form-grid">
+                <label>Full Name
+                  <input name="name" id="profile-name" required>
+                </label>
+                <label>Phone Number
+                  <input name="phone" id="profile-phone" required>
+                </label>
+                <label>Work Location
+                  <input name="location" id="profile-location">
+                </label>
+                <label>Department
+                  <input id="profile-department" disabled>
+                </label>
+                <label>Designation
+                  <input id="profile-designation" disabled>
+                </label>
+                <label>Work Email
+                  <input id="profile-email" disabled>
+                </label>
+                <div class="modal-actions">
+                  <button class="btn primary" type="submit">Update Contact Info</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Change Password</h3>
+                  <p class="muted">Use a strong password of at least 8 characters.</p>
+                </div>
+              </div>
+              <form id="password-form" class="stack-form">
+                <label>Current Password
+                  <input type="password" name="currentPassword" required>
+                </label>
+                <label>New Password
+                  <input type="password" name="newPassword" minlength="8" required>
+                </label>
+                <button class="btn primary" type="submit">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- EMPLOYEE ADD/EDIT MODAL -->
+  <div id="employee-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">EMPLOYEE RECORD</span>
+          <h3 id="modal-title">Add Employee</h3>
+        </div>
+        <button class="icon-btn" id="close-modal" aria-label="Close">×</button>
+      </div>
+      <form id="employee-form" class="form-grid">
+        <input type="hidden" name="id">
+        <label>Employee Code <small class="opt">(auto if blank)</small>
+          <input name="employeeCode" placeholder="EMP-1001">
+        </label>
+        <label>Full Name
+          <input name="name" required placeholder="e.g. Aanya Sharma">
+        </label>
+        <label>Work Email
+          <input name="email" type="email" required placeholder="name@company.com">
+        </label>
+        <label>Phone
+          <input name="phone" required placeholder="9876543210">
+        </label>
+        <label>Department
+          <input name="department" required placeholder="Engineering">
+        </label>
+        <label>Designation
+          <input name="designation" required placeholder="Software Engineer">
+        </label>
+        <label>Location
+          <input name="location" placeholder="Bengaluru">
+        </label>
+        <label>Reporting Manager
+          <input name="managerName" placeholder="Vikram Nair">
+        </label>
+        <label>Joining Date
+          <input name="joiningDate" type="date" required>
+        </label>
+        <label>Employment Type
+          <select name="employmentType">
+            <option value="FULL_TIME">FULL_TIME</option>
+            <option value="PART_TIME">PART_TIME</option>
+            <option value="INTERN">INTERN</option>
+            <option value="CONTRACT">CONTRACT</option>
+          </select>
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="ON_LEAVE">ON_LEAVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </label>
+        <label>Annual Compensation (INR)
+          <input name="salary" type="number" min="0" step="1000" placeholder="1200000">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" id="cancel-modal">Cancel</button>
+          <button class="btn primary" type="submit">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LEAVE DECISION MODAL -->
+  <div id="leave-decision-modal" class="modal hidden">
+    <div class="modal-card small-modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">LEAVE REVIEW</span>
+          <h3 id="decision-modal-title">Review Leave Request</h3>
+        </div>
+        <button class="icon-btn" id="close-decision-modal" aria-label="Close">×</button>
+      </div>
+      <form id="leave-decision-form" class="stack-form">
+        <input type="hidden" id="decision-leave-id">
+        <input type="hidden" id="decision-status-val">
+        <p id="decision-summary" class="muted"></p>
+        <label>Reviewer Comment <small class="opt">(optional)</small>
+          <textarea id="decision-comment" rows="3" maxlength="400" placeholder="Add approval or rejection notes…"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" id="cancel-decision-modal">Cancel</button>
+          <button class="btn primary" id="confirm-decision-btn" type="submit">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENT MODAL -->
+  <div id="announcement-modal" class="modal hidden">
+    <div class="modal-card small-modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">COMMUNICATIONS</span>
+          <h3>Post Announcement</h3>
+        </div>
+        <button class="icon-btn" id="close-ann-modal" aria-label="Close">×</button>
+      </div>
+      <form id="announcement-form" class="stack-form">
+        <label>Title
+          <input name="title" required minlength="3" placeholder="e.g. Quarterly Townhall">
+        </label>
+        <div class="form-two-col">
+          <label>Category
+            <select name="category">
+              <option value="COMPANY">Company News</option>
+              <option value="HR_POLICY">HR Policy</option>
+              <option value="HOLIDAY">Holiday</option>
+              <option value="EVENT">Event</option>
+            </select>
+          </label>
+          <label>Event / Holiday Date
+            <input name="eventDate" type="date">
+          </label>
+        </div>
+        <label>Message
+          <textarea name="content" rows="4" required minlength="5" placeholder="Write the announcement details…"></textarea>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" name="pinned">
+          <span>Pin this notice to the top</span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" id="cancel-ann-modal">Cancel</button>
+          <button class="btn primary" type="submit">Publish Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div id="confirm-modal" class="modal hidden">
+    <div class="modal-card small-modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">CONFIRMATION</span>
+          <h3 id="confirm-title">Confirm Action</h3>
+        </div>
+        <button class="icon-btn" id="close-confirm-modal" aria-label="Close">×</button>
+      </div>
+      <p id="confirm-text" class="muted"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn secondary" id="cancel-confirm-modal">Cancel</button>
+        <button type="button" class="btn danger" id="accept-confirm-modal">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPLOYEE DETAIL SLIDE-OVER DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="employee-drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <div class="drawer-identity">
+        <div class="avatar lg" id="drawer-avatar">A</div>
+        <div>
+          <span class="code-chip" id="drawer-code">EMP-1001</span>
+          <h3 id="drawer-name">Employee Name</h3>
+          <p class="muted" id="drawer-role">Role</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="close-drawer" aria-label="Close drawer">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
